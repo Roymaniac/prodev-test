@@ -15,9 +15,23 @@ Needs a system running on PHP 8.4+, Composer, Node v22+.
 
 Open the UI address. Ctrl+C stops both.
 
+## API
+
+| Method | Path | Result |
+| --- | --- | --- |
+| GET | /api/positions | Positions |
+| GET | /api/positions/{position}/applications?status= | One position's queue |
+| PATCH | /api/applications/{application}/status | 200 saved, 422 invalid value, 409 already decided |
+
+## Assumptions
+
+- Single recruiter, no authentication.
+- If a save succeeds but the response is lost, the retry returns 409 with the saved record, and the row corrects itself.
+- No pagination at this data size.
+
 ## One-hour checkpoint
 
 - Implemented schema and migrations for applications and positions.
 - Implemented models and relationships for Application and Position.
 - Implemented API endpoints for positions.
--
+- Implemented API endpoints for applications.
