@@ -29,6 +29,12 @@ Open the UI address. Ctrl+C stops both.
 - If a save succeeds but the response is lost, the retry returns 409 with the saved record, and the row corrects itself.
 - No pagination at this data size.
 
+## Key decision
+
+A decision is written with `UPDATE ... WHERE status = 'new'`. Only New applications can change,
+and a double click cannot overwrite an earlier decision made. The UI does not update
+optimistically, so a failed save leaves the last saved status on screen.
+
 ## One-hour checkpoint
 
 - Implemented schema and migrations for applications and positions.
