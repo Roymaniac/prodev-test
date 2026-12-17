@@ -7,6 +7,9 @@
 
 Needs a system running on PHP 8.4+, Composer, Node v22+.
 
+From the project root run the first command below to set up the backend.
+then run the second command to start both application.
+
 ```bash
     npm run setup     # first time only; resets and reseeds the database
     npm run dev       # API on <http://127.0.0.1:8000>, UI on <http://localhost:5173>
@@ -41,3 +44,13 @@ optimistically, so a failed save leaves the last saved status on screen.
 - Implemented models and relationships for Application and Position.
 - Implemented API endpoints for positions.
 - Implemented API endpoints for applications.
+- Fixed the ApplicationResource to include position details and status query.
+- Implemented the Queue component to display applications with position and status.
+
+## Time spent and status
+
+About 2 hours
+
+## AI usage
+
+- Assisted in debugging and fixing issues with API integration.
