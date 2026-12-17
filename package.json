@@ -1,0 +1,14 @@
+{
+  "name": "applicant-review",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && cd api && composer install && node ../scripts/setup-env.js && php artisan key:generate && php artisan migrate:fresh --seed && cd ../web && npm install",
+    "dev": "concurrently --kill-others --names api,web \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "cd api && php artisan serve",
+    "dev:web": "cd web && npm run dev",
+    "test": "cd api && php artisan test"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
