@@ -18,6 +18,12 @@ then run the second command to start both application.
 
 Open the UI address. Ctrl+C stops both.
 
+## Automated Check Tests
+
+```bash
+    npm run test
+```
+
 ## API
 
 | Method | Path | Result |
